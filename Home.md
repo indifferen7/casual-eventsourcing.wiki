@@ -238,4 +238,16 @@ public class ChangeSet {
 ...
 ```
 
-So change sets have an id and an eventStreamId that form a composite key of sorts. Then comes a list of events - StoredEvents are comprised of a) an id and b) the domain event - and some metadata. The latter construct is used to capture metadata, e.g. username, that is associated with the change set.
+So change sets have an id and an eventStreamId that form a composite key of sorts. Then comes a list of events - StoredEvents are comprised of a) an id and b) the domain event - and some metadata. The latter construct is used to capture metadata, e.g. username, that is associated with the change set. Adding metadata when storing an aggregate is super easy, like so:
+
+```java
+rep.save(person, Metadata.withUserReference("dude123"));
+```
+
+The withUserReference is a system known metadata for adding a user reference. The metadata parameter is actually a vararg so we can keep going, this time adding a custom metadata with the very original key name "key":
+
+```java
+rep.save(person,
+        Metadata.withUserReference("dude123"),
+        Metadata.withMetadata("key", "value"));
+```
