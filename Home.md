@@ -170,7 +170,7 @@ public class Person extends Aggregate {
 }
 ```
 
-Alright, let's not make it more complex like that. Now let's have a look at persisting stuff.
+Alright, let's not make it more complex than that. Next up we will talk about persisting stuff.
 
 ### Creating a repository
 The mechanism used in casual-eventstore to save aggregates is to subclass the AggregateRepository<T>, where T is the aggregate type we want to persist in this repository. It's as easy as this:
