@@ -21,7 +21,7 @@ And now you're good to go!
 ## Sample application
 There is a super buggy sample application that you can check out. To fire it up, issue the following two commands from the root directory:
 
-	cd eventsourcing-sample/target
+	cd eventsourcing-sample
 	mvn jetty:run
 
 ## So how do I use this thingie
