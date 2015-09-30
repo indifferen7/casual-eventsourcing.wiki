@@ -3,28 +3,32 @@
 * Java 8
 * Maven 3
 
-## Getting casual-eventsourcing into your project
+## Installing
 From the root directory, run the following Maven command:
 
 	mvn clean install
 
-This command will install casual-eventsourcing in your local maven repository. After that you can add a dependency to it in your pom file, like so:
+This command will install casual-eventsourcing in your local maven repository.
 
-	<dependency>
-		<groupId>se.cs</groupId>
-		<artifactId>eventsourcing-aggregate</artifactId>
-		<version>0.1</version>
-	</dependency>
-
-And now you're good to go!
-
-## Sample application
+### Sample application
 There is a super buggy sample application that you can check out. To fire it up, issue the following two commands from the root directory:
 
 	cd eventsourcing-sample
 	mvn jetty:run
 
 ## So how do I use this thingie
+First you need to add a dependency to the eventsourcing-aggregate module in your pom file, like so:
+
+```xml
+<dependency>
+	<groupId>se.cs</groupId>
+	<artifactId>eventsourcing-aggregate</artifactId>
+	<version>0.1</version>
+</dependency>
+```
+
+And now you're good to go!
+
 ### Minimum setup for an aggregate
 First, you want to create an aggregate by subclassing the abstract Aggregate class. Let's take this step by step by creating an aggregate called Person. When extending the Aggregate class, your IDE will most likely complain that you need to implement a method called getEventStreamId. Event stream id? What's that?
 
