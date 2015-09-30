@@ -30,9 +30,9 @@ First you need to add a dependency to the eventsourcing-aggregate module in your
 And now you're good to go!
 
 ### Minimum setup for an aggregate
-First, you want to create an aggregate by subclassing the abstract Aggregate class. Let's take this step by step by creating an aggregate called Person. When extending the Aggregate class, your IDE will most likely complain that you need to implement a method called getEventStreamId. Event stream id? What's that?
+First, you want to create an aggregate by subclassing the abstract Aggregate class. Let's take this step by step by creating an aggregate called Person.
 
-Well, in event sourcing, the aggregate state is constructed by applying a stream of events on the aggregate, so the event stream is vital to the aggregate. To make the event stream id work you also need to add a field in your aggregate that a) is of type string and b) is annotated with @EventStreamId. This latter part is necessary for some framework magic to work. Moreover, the id field must _never_ be altered from your code. Don't worry, it will get its id in some magic way. ;)
+In event sourcing, the aggregate state is constructed by applying a stream of events on the aggregate, so the event stream is vital to the aggregate. To make this work with casual-eventsourcing you need to add a field in your aggregate that a) is of type string and b) is annotated with @EventStreamId. This latter part is necessary for some framework magic to work. Moreover, the id field must _never_ be altered from your code. Don't worry, it will get its id in some magic way. ;)
 
 The last part you need to do before you have a somewhat functional aggregate is to add a no-arg constructor with the visibility of your choice. I'd go for private as it is used by the magic wizards in casual-eventsourcing.
 
@@ -45,11 +45,6 @@ public class Person extends Aggregate {
     private String id;
 
     private Person() {} // for replay purposes
-
-    @Override
-    public String getEventStreamId() {
-        return id;
-    }
 }
 ```
 ### Adding support for events
@@ -108,11 +103,6 @@ public class Person extends Aggregate {
     private void apply(NewPersonCreated event) {
         this.firstName = event.getFirstName();
         this.lastName = event.getLastName();
-    }
-
-    @Override
-    public String getEventStreamId() {
-        return id;
     }
 }
 ```
@@ -176,11 +166,6 @@ public class Person extends Aggregate {
     private void apply(NewPersonCreated event) {
         this.firstName = event.getFirstName();
         this.lastName = event.getLastName();
-    }
-
-    @Override
-    public String getEventStreamId() {
-        return id;
     }
 }
 ```
