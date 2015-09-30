@@ -199,12 +199,26 @@ Again, for reflection purposes, you need to specify the aggregate class in the g
 So now we have reached the point where we can use the classes we just defined. Below is an example of how to save aggregate changes:
 
 ```java
-        PersonRepository rep =
-                new PersonRepository(new InMemoryEventStore());
+// Create a new repository backed with an in memory event store
+PersonRepository rep = new PersonRepository(new InMemoryEventStore());
 
-        Person person = new Person("Martin", "Moberg");
+/*
+Create a new person with our fancy new constructor. Internally the 
+NewPersonCreated event has been appended to the list of changes.
+*/
+Person person = new Person("Martin", "Moberg");
 
-        rep.save(person);
+/*
+The event is extracted from the aggregate an put in the event store, 
+i.e. the aggregate is no longer dirty. The aggregate version has 
+increased with the number of events added to the event store.
+*/
+rep.save(person);
+```
+There you go, that wasn't so hard was it? Looking the dude up is as easy as:
+
+```java
+Optional<Person> result = rep.find(anEventStreamId);
 ```
 
 ### Event store
