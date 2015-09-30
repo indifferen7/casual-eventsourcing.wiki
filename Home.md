@@ -48,7 +48,7 @@ public class Person extends Aggregate {
 }
 ```
 ### Adding support for events
-Next up we need to create some domain events that should be generated when the aggregate changes state. The aggregate base class will handle all that for you as long as you control when they should be appended to the internal list of changes. Let's say that we want to add two fields in the aggregate, firstName and lastName, that we want to set via a constructor. The domain event could then look something like this:
+Next up we need to create some domain events that should be generated when the aggregate changes state. The aggregate base class will handle all that for you as long as you control when they should be appended to the internal list of changes. Let's say that we want to set two fields in the aggregate, firstName and lastName, via a constructor. The domain event could then look something like this:
 
 ```java
 public class NewPersonCreated extends AbstractDomainEvent {
