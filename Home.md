@@ -18,6 +18,12 @@ This command will install casual-eventsourcing in your local maven repository. A
 
 And now you're good to go!
 
+## Sample application
+There is a super buggy sample application that you can check out. To fire it up, issue the following two commands from the root directory:
+
+	cd eventsourcing-sample/target
+	mvn jetty:run
+
 ## So how do I use this thingie
 ### Minimum setup for an aggregate
 First, you want to create an aggregate by subclassing the abstract Aggregate class. Let's take this step by step by creating an aggregate called Person. When extending the Aggregate class, your IDE will most likely complain that you need to implement a method called getEventStreamId. Event stream id? What's that?
