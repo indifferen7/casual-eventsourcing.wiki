@@ -32,7 +32,7 @@ And now you're good to go!
 ### Minimum setup for an aggregate
 First, you want to create an aggregate by subclassing the abstract Aggregate class. Let's take this step by step by creating an aggregate called Person.
 
-In event sourcing, the aggregate state is constructed by applying a stream of events on the aggregate, so the event stream is vital to the aggregate. To make this work with casual-eventsourcing you need to add a field in your aggregate that a) is of type string and b) is annotated with @EventStreamId. This latter part is necessary for some framework magic to work. Moreover, the id field must _never_ be altered from your code. Don't worry, it will get its id in some magic way. ;)
+In event sourcing, the aggregate state is constructed by applying a stream of events on the aggregate, so the event stream is vital to the aggregate. To make this work in casual-eventsourcing you need to add a field in your aggregate that a) is of type string and b) is annotated with @EventStreamId. This latter part is necessary for some framework magic to work. Moreover, the id field must _never_ be altered from your code. Don't worry, it will get its id in some magic way. ;)
 
 The last part you need to do before you have a somewhat functional aggregate is to add a no-arg constructor with the visibility of your choice. I'd go for private as it is used by the magic wizards in casual-eventsourcing.
 
