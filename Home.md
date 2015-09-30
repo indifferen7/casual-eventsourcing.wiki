@@ -221,5 +221,21 @@ There you go, that wasn't so hard was it? Looking the dude up is as easy as:
 Optional<Person> result = rep.find(anEventStreamId);
 ```
 
+Under the hood, the find method fetches the event stream from the backing event store and applies them one by one via the replay method in the Aggregate base class.
+
+That's really all you need to know if you just want to fool around with the in memory event store. The next section will briefly talk about the eventsourcing-store module.
+
 ### Event store
-The event
+The event store code resides in its own maven module called eventsourcing-store. It has no clue about aggregates so you could in theory use only this module and build your own aggregate implementation. Anyway, in eventsourcing-store, you actually append something called change sets rather than just lists of domain events. The idea behind change sets is to group domain events together in a "commit" of sorts. E.g., in a versioning system, you may add several files to a commit. The commit can contain metadata, such as username, some timestamps, a comment etcetera. This analogy inspired the implementation of change sets in eventsourcing-store to look like this (ommitting everything apart from fields): 
+
+```java
+public class ChangeSet {
+    private final long id;
+    private final String eventStreamId;
+    private final List<StoredEvent> storedEvents;
+    private final Map<String, Metadatum> metadata;
+
+...
+```
+
+So change sets have an id and an eventStreamId that form a composite key of sorts. Then comes a list of events - StoredEvents are comprised of a) an id and b) the domain event - and some metadata. The latter construct is used to capture metadata, e.g. username, that is associated with the change set.
