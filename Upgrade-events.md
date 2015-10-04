@@ -1,0 +1,3 @@
+Code is an evolving beast and things are constantly changing under the hood of the system. This fact pose some difficult challenges that needs to be tackled in an event sourcing setup, and one of these are event versioning. What happens when events need to change? How will this affect existing events of that type in the event store? The problem - and the proposed solution in casual-eventsourcing - is explained throughout the following sections.
+
+more to come..
