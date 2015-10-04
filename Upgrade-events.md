@@ -1,4 +1,4 @@
-# How to use this thingie
+# Upgrade events explained
 Code is an evolving beast and things are constantly changing under the hood of the system. This fact pose some difficult challenges when it comes to event sourcing that has to do with event versioning. What happens when the structure of events has to change? How will this affect existing events of that type in the event store? The problem - and the proposed solution in casual-eventsourcing - is explained throughout the following sections.
 
 ## A problematic case
