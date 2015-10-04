@@ -102,11 +102,11 @@ public class NewPersonCreatedWithBirthdate implements DomainEvent {
 
     public NewPersonCreatedWithBirthdate(String firstName,
                                          String lastName,
-                                         LocalDate birthDate) {
+                                         Optional<LocalDate> birthDate) {
 
         this.firstName = Preconditions.checkNotNull(firstName);
         this.lastName = Preconditions.checkNotNull(lastName);
-        this.birthDate = Optional.ofNullable(birthDate);
+        this.birthDate = birthDate;
     }
 
     public String getLastName() {
@@ -144,7 +144,69 @@ public class NewPersonCreated implements DomainEvent {
     }
 }
 ```
-As you can see we specify the upgrade with a class reference in the annotation. In that way we express this evolution of event upgrades as metadata in the domain layer, i.e. the concept of upgrades is a part of the domain model in the eventsourcing-store module.
+As you can see we specify the upgrade with a class reference in the annotation. In that way we express this evolution of event upgrades as metadata in the domain layer, i.e. the concept of upgrades is a part of the domain model in the eventsourcing-store module. The last step is to alter the Person class to append the upgraded event whenever new instances are created.
+```java
+public class Person extends Aggregate {
+
+    @EventStreamId
+    private String id;
+
+    private String firstName;
+    private String lastName;
+    private Optional<LocalDate> birthDate;
+
+    private Person() {} // for replay purposes
+
+    public Person(String firstName, String lastName, Optional<LocalDate> birthDate) {
+        NewPersonCreatedWithBirthdate event =
+                new NewPersonCreatedWithBirthdate(firstName, lastName, birthDate);
+
+        apply(event);
+        append(event);
+    }
+
+    public void changeFirstName(String newValue) {
+        FirstNameChanged event = new FirstNameChanged(newValue);
+        apply(event);
+        append(event);
+    }
+
+    public void changeLastName(String newValue) {
+        LastNameChanged event = new LastNameChanged(newValue);
+        apply(event);
+        append(event);
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public Optional<LocalDate> getBirthDate() {
+        return birthDate;
+    }
+
+    @DomainEventHandler
+    private void apply(FirstNameChanged event) {
+        this.firstName = event.getFirstName();
+    }
+
+    @DomainEventHandler
+    private void apply(LastNameChanged event) {
+        this.lastName = event.getLastName();
+    }
+
+    @DomainEventHandler
+    private void apply(NewPersonCreatedWithBirthdate event) {
+        this.firstName = event.getFirstName();
+        this.lastName = event.getLastName();
+        this.birthDate = event.getBirthDate();
+    }
+}
+```
 
 ## Creating an upgrade provider
 So far we have expressed the upgrade relationship between the two events. While that's pretty cool we have not yet specified _how_ the actual upgrade should happen. Enter upgrade providers.
@@ -154,11 +216,11 @@ public class PersonEventUpgrader {
 
     @EventUpgrader
     public NewPersonCreatedWithBirthdate upgrade(NewPersonCreated event) {
-        
+
         return new NewPersonCreatedWithBirthdate(
                 event.getFirstName(),
                 event.getLastName(),
-                null);
+                Optional.empty());
     }
 }
 ```
@@ -173,10 +235,13 @@ So far we have created an upgrade event and defined its relationship with its pr
     public void setup() {
         EventUpgradeService service =
                 new EventUpgradeService(
-                        Collections.singleton(new PersonEventUpgradeProvider()));
+                        Collections.singleton(new PersonEventUpgrader()));
 
         EventStore store = new EventStoreWithEventUpgrades(new InMemoryEventStore(), service);
 
         // more code goes here
     }
 ```
+Worth noting here is that we add our PersonEventUpgrader instance to the constructor of something called EventUpgradeService. All you need to know is that this class handles all reflection magic needed to orchestrate so that domain events find their matching upgrade method.
+
+The end!
