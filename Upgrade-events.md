@@ -82,7 +82,7 @@ public class NewPersonCreated implements DomainEvent {
 }
 ```
 ### Super important requirement
-Imagine that the aggregate seen above is in production and the event store now contains plenty of person event streams. This also means that there are one NewPersonCreated event in the event store per person aggregate, as this event is the first one ever created in the aggregate life span. One happy afternoon the following super important requirement falls into your lap: when a person is registered in the system we must also store the person's birth date.
+Imagine that the aggregate seen above is in production and the event store now contains plenty of person event streams. This also means that there is one NewPersonCreated event in the event store per person aggregate, as this event is the first one ever created in the aggregate life span. One happy afternoon the following super important requirement falls into your lap: when a person is registered in the system we must also store the person's birth date.
 
 Looking at the Person class we would like to alter the constructor to take the additional birth date argument. This change does not affect replay functionality so that is not a problem at all. But as it stands now the event does not take the birthDate argument; can we alter the NewPersonCreated event structure and add a third argument to its constructor without breaking anything? This could possibly work when adding fields - depending on the event store implementation - like we do in this example but would most probably be very problematic when we want to remove fields from an event. So what do we do? Introduce some version mechanism to our events?
 
