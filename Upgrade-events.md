@@ -88,7 +88,7 @@ Looking at the Person class we would like to alter the constructor to take the a
 
 Nope, we upgrade them.
 
-The concept of upgrade events in casual-eventsourcing have been inspired from various sources on the web like [http://cqrs.nu/Faq/event-sourcing this one]. In short, events that have structural upgrades available are replaced with the more recent version when the event stream is loaded from the event store. The easiest way to get this running you want to decorate your event store implementation with a provided event store that fixes this replacement for you. Let's proceed with our example to demonstrate how this works.
+The concept of upgrade events in casual-eventsourcing have been inspired from various sources on the web like [this one](http://cqrs.nu/Faq/event-sourcing). In short, events that have structural upgrades available are replaced with the more recent version when the event stream is loaded from the event store. The easiest way to get this running you want to decorate your event store implementation with a provided event store that fixes this replacement for you. Let's proceed with our example to demonstrate how this works.
 
 ## Creating the new event
 Okay, so the first thing to do is to create the upgrade event. This is a completely normal domain event like any other, containing the structural changes that you need for you purpose. In our example we were missing a birth date. Let's see how that turned out:
