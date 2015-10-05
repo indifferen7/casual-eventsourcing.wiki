@@ -244,4 +244,5 @@ So far we have created an upgrade event and defined its relationship with its pr
 ```
 Worth noting here is that we add our PersonEventUpgrader instance to the constructor of something called EventUpgradeService. All you need to know is that this class handles all reflection magic needed to orchestrate so that domain events find their matching upgrade method.
 
-The end!
+## Wrapping up
+A complete example would be to look at the test class over [here](https://github.com/indifferen7/casual-eventsourcing/blob/master/eventsourcing-store/src/test/java/se/cs/eventsourcing/infrastructure/store/EventStoreWithEventUpgradesTest.java).
