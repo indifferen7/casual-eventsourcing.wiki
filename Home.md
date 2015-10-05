@@ -51,13 +51,12 @@ public class Person extends Aggregate {
 Next up we need to create some domain events that should be generated when the aggregate changes state. The aggregate base class will handle all that for you as long as you control when they should be appended to the internal list of changes. Let's say that we want to set two fields in the aggregate, firstName and lastName, via a constructor. The domain event could then look something like this:
 
 ```java
-public class NewPersonCreated extends AbstractDomainEvent {
+public class NewPersonCreated implements DomainEvent {
 
     private final String firstName;
     private final String lastName;
 
     public NewPersonCreated(String firstName, String lastName) {
-        super(1);
         this.firstName = Preconditions.checkNotNull(firstName);
         this.lastName = Preconditions.checkNotNull(lastName);
     }
@@ -72,7 +71,7 @@ public class NewPersonCreated extends AbstractDomainEvent {
 }
 ```
 
-Domain events should always be immutable and describe something that happened in the past. The AbstractDomainEvent is just a convenient super class that implements an interface called DomainEvent so it's not that much magic there. Anyway, let's add the constructor to the person class, like so:
+Domain events should always be immutable and describe something that happened in the past. Now, let's add the constructor to the person class, like so:
 
 ```java
 public class Person extends Aggregate {
