@@ -16,10 +16,10 @@ There is a super simple application you can check out to better illustrate how t
 1. Download the sample application from [here](https://dl.dropboxusercontent.com/u/404130/casual-eventsourcing/eventsourcing-inventory-sample.zip)
 2. Unzip the file
 3. In the directory where the pom.xml file resides, issue the following two commands:
-
-	mvn package
-	java -jar target/eventsourcing-inventory-sample-0.0.1-SNAPSHOT.jar
-
+```
+mvn package
+java -jar target/eventsourcing-inventory-sample-0.0.1-SNAPSHOT.jar
+```
 4. After the server has booted, travel to [http://localhost:8080](http://localhost:8080) and enjoy!
 
 ## So how do I use this thingie
