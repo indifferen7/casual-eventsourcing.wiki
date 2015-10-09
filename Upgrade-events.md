@@ -209,7 +209,7 @@ public class Person extends Aggregate {
 ```
 
 ## Creating an upgrade provider
-So far we have expressed the upgrade relationship between the two events. While that's pretty cool we have not yet specified _how_ the actual upgrade should happen. Enter upgrade providers.
+So far we have expressed the upgrade relationship between the two events. While that's pretty cool we have not yet specified _how_ the actual upgrade should happen. Enter event upgraders.
 
 ```java
 public class PersonEventUpgrader {
@@ -225,10 +225,10 @@ public class PersonEventUpgrader {
 }
 ```
 
-Above we have a super simple example of an upgrade provider for the Person class. As you can see it does not implement any particular interface; the only thing that might catch your eye is the @EventUpgrader annotation. This annotation is used to mark any number of methods in a class that provide upgrades for domain events, i.e. the PersonEventUpgrader class may very well be enriched with more of these later on. A method with this annotation must take precisely one argument of type DomainEvent and return an instance of DomainEvent. It's not more complicated than that. In this example we see that we handle this upgrade by simply setting the birthDate to null.
+Above we have a super simple example of an event upgrader for the Person class. As you can see it does not implement any particular interface; the only thing that might catch your eye is the @EventUpgrader annotation. This annotation is used to mark any number of methods in a class that provide upgrades for domain events, i.e. the PersonEventUpgrader class may very well be enriched with more of these later on. A method with this annotation must take precisely one argument of type DomainEvent and return an instance of DomainEvent. It's not more complicated than that. In this example we see that we handle this upgrade by simply setting the birthDate to null.
 
 ## Decorating your event store
-So far we have created an upgrade event and defined its relationship with its predecessor. We have also defined how the upgrade should work. The final step to make this mechanism transparent you need to decorate your event store implementation with EventStoreWithEventUpgrades decorator. An example taken from unit tests in the code illustrates this:
+So far we have created an upgrade event and defined its relationship with its predecessor. We have also defined how the event upgrades work. The final step to make this mechanism transparent you need to decorate your event store implementation with EventStoreWithEventUpgrades decorator. An example taken from unit tests in the code illustrates this:
 
 ```java
     @Before
