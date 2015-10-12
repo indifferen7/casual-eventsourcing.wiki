@@ -61,7 +61,7 @@ public class NewTimeReportCreated implements DomainEvent {
 
 The empty private constructor is there for json (de)serialization; don't worry too much about the empty private constructor for now, just put it there. :)
 
-Now, let's add the constructor to the person class, like so:
+Now, let's add the constructor to the time report class, like so:
 
 ```java
 public class TimeReport extends Aggregate {
