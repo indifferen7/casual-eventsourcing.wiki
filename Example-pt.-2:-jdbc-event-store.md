@@ -64,7 +64,7 @@ In the same file (or another context file if you will) we also add the following
     ...
 ```
 
-The addition to our context involves two beans - store and changeSetRepository - where the former one is the jdbc event store implementation and the latter one a jdbc powered change set repository. If you're unfamiliar with the concept of change sets in casual-eventsourcing you can read up on it over here. Alright, that's pretty much all configuration needed to use the jdbc event store implementation. We can now modify our example code from the last part of this tutorial, changing out the in-memory event store to the jdbc flavour. An example of how to run this in a test harness would look like this:
+The addition to our context involves two beans - store and changeSetRepository - where the former one is the jdbc event store implementation and the latter one a jdbc powered change set repository. If you're unfamiliar with the concept of change sets in casual-eventsourcing you can read up on it over [here](https://github.com/indifferen7/casual-eventsourcing/wiki/Some-words-about-change-sets). Alright, that's pretty much all configuration needed to use the jdbc event store implementation. We can now modify our example code from the last part of this tutorial, changing out the in-memory event store to the jdbc flavour. An example of how to run this in a test harness would look like this:
 
 ```java
 @RunWith(SpringJUnit4ClassRunner.class)
