@@ -1,0 +1,4 @@
+In the first part of this tutorial we basically created everything we need in an event sourcing setup - at least if we just want to play around with the concept. Using the InMemoryEventStore for any purpose other than just trying casual-eventsourcing out is not recommended at all. As we are dead serious in our time reporting application we naturally have to do something about this, so we turn to the eventsourcing-store-jdbc module. This module is a jdbc implementation of the event store that can be used together with Spring for super easy configuration and setup.
+
+## Boilerplate
+more to come here
