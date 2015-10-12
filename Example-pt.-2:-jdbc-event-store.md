@@ -42,7 +42,6 @@ If you followed the advice in the first part of this tutorial you already have s
 ```
 In the same file (or another context file if you will) we also add the following:
 
-
 ```xml
     ...
     <bean id="store" class="se.cs.eventsourcing.infrastructure.store.jdbc.JdbcEventStore" />
@@ -50,12 +49,34 @@ In the same file (or another context file if you will) we also add the following
     ...
 ```
 
-The addition to our context involves two beans - store and changeSetRepository - where the former one is the jdbc event store implementation and the latter one a jdbc powered change set repository. If you're unfamiliar with the concept of change sets in casual-eventsourcing you can read up on it over here. Before we can be happy and dance away we also need to set some properties to setup the data source. For a H2 setup, add the following in a property file somewhere in the class path (e.g. in src/main/resources/application.properties):
+The addition to our context involves two beans - store and changeSetRepository - where the former one is the jdbc event store implementation and the latter one a jdbc powered change set repository. If you're unfamiliar with the concept of change sets in casual-eventsourcing you can read up on it over here. Alright, that's pretty much all configuration needed to use the jdbc event store implementation. We can now modify our example code from the last part of this tutorial, changing out the in-memory event store to the jdbc flavour. A unit test taken from the code base looks like this:
 
-```
-liquibase.changeLog=classpath:/liquibase/db.changelog-master.xml
-jdbc.driverClassName=org.h2.Driver
-jdbc.url=jdbc:h2:mem:testdb
-jdbc.username=
-jdbc.password=
+```java
+@RunWith(SpringJUnit4ClassRunner.class)
+@ContextConfiguration({ "classpath:jdbcStoreContext.xml" })
+public class TimeReportRepositoryTest {
+
+    @Autowired
+    private EventStore store;
+
+    @Test
+    public void testSave() {
+
+        // Create a new repository backed with a jdbc event store
+        TimeReportRepository rep = new TimeReportRepository(store);
+
+        /*
+        Create a new time report with our fancy new constructor. Internally the
+        NewTimeReportCreated event has been appended to the list of changes.
+        */
+        TimeReport timeReport = new TimeReport("someUserId", 42);
+
+        /*
+        The event is extracted from the aggregate an put in the event store,
+        i.e. the aggregate is no longer dirty. The aggregate version has
+        increased with the number of events added to the event store.
+        */
+        rep.save(timeReport);
+    }
+}
 ```
