@@ -1,4 +1,3 @@
-# Example pt. 1: creating an aggregate
 In this little tutorial we will create a small example application for submitting time reports. The example is super-simplified so that we can focus on the concept rather than the complexity of the time reporting domain. Here we will just create something that allows you to report full hours for a particular person in a particular week, and in this "first iteration" of the application we will just set the user and week reference statically.
 
 ## Install casual-eventsourcing
