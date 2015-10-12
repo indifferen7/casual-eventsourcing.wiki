@@ -1,4 +1,3 @@
-# How to use this thingie
 ## Requirements
 * Java 8
 * Maven 3
