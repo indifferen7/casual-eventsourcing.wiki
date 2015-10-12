@@ -13,7 +13,7 @@ This command will install casual-eventsourcing in your local maven repository.
 ### Sample application
 There is a super simple application you can check out to better illustrate how to use casual-eventsourcing in your code. This requires that casual-eventsourcing is installed on your machine (see the previous section). This example uses a h2 database but this can easily be switched out via configuration. Just follow the steps below to get things up and running:
 
-* Download the sample application from [here](https://dl.dropboxusercontent.com/u/404130/casual-eventsourcing/eventsourcing-inventory-sample.zip)
+* Download the sample application from [here](https://dl.dropboxusercontent.com/u/404130/casual-eventsourcing/eventsourcing-timereport-sample.zip)
 * Unzip the file
 * In the directory where the pom.xml file resides, issue the following two commands:
 ```
