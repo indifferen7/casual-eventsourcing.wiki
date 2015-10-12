@@ -21,5 +21,5 @@ java -jar target/eventsourcing-timereport-sample-0.0.1-SNAPSHOT.jar
 ```
 * After the server has booted, travel to [http://localhost:8080](http://localhost:8080) and enjoy!
 
-## So how do I use this thing?
+### I want to know more
 Start by going through [the tutorial](https://github.com/indifferen7/casual-eventsourcing/wiki/Example-pt.-1:-creating-an-aggregate) for an example of how to set up a casual-eventsourcing project.
