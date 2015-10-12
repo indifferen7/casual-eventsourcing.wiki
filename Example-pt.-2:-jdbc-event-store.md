@@ -57,7 +57,7 @@ The addition to our context involves two beans - store and changeSetRepository -
 public class TimeReportRepositoryTest {
 
     @Autowired
-    private EventStore store;
+    private JdbcEventStore store;
 
     @Test
     public void testSave() {
