@@ -4,7 +4,9 @@ In this little tutorial we will create a small example application for submittin
 The first thing you'd want to do is to install casual-eventsourcing in your maven repository as described in the index page of this wiki. Please note that you will need Java 8 and Maven 3 to install and use the various modules in casual-eventsourcing. 
 
 ## Create a new Maven project
-Fire up a new Maven project in your favourite IDE. Once that's done, add a dependency on casual-aggregate, the module that let's you define aggregates to model your domain, like so:
+Fire up a new Maven project in your favourite IDE. In order to make your life easier along this tutorial you also should add basic Spring support for your project. An easy way to do this is to visit [Spring Initializr](https://start.spring.io/) and generate a Maven project with Web and Vaadin support.
+
+Once that's done, add a dependency on casual-aggregate, the module that let's you define aggregates to model your domain, like so:
 ```
 <dependency>
       <groupId>se.cs</groupId>
