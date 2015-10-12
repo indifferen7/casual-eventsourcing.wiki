@@ -18,7 +18,7 @@ There is a super simple application you can check out to better illustrate how t
 * In the directory where the pom.xml file resides, issue the following two commands:
 ```
 mvn package
-java -jar target/eventsourcing-inventory-sample-0.0.1-SNAPSHOT.jar
+java -jar target/eventsourcing-timereport-sample-0.0.1-SNAPSHOT.jar
 ```
 * After the server has booted, travel to [http://localhost:8080](http://localhost:8080) and enjoy!
 
