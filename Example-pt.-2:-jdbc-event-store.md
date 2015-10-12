@@ -64,7 +64,9 @@ In the same file (or another context file if you will) we also add the following
     ...
 ```
 
-The addition to our context involves two beans - store and changeSetRepository - where the former one is the jdbc event store implementation and the latter one a jdbc powered change set repository. If you're unfamiliar with the concept of change sets in casual-eventsourcing you can read up on it over [here](https://github.com/indifferen7/casual-eventsourcing/wiki/Some-words-about-change-sets). Alright, that's pretty much all configuration needed to use the jdbc event store implementation. We can now modify our example code from the last part of this tutorial, changing out the in-memory event store to the jdbc flavour. An example of how to run this in a test harness would look like this:
+The addition to our context involves two beans - store and changeSetRepository - where the former one is the jdbc event store implementation and the latter one a jdbc powered change set repository. If you're unfamiliar with the concept of change sets in casual-eventsourcing you can read up on it over [here](https://github.com/indifferen7/casual-eventsourcing/wiki/Some-words-about-change-sets). 
+
+Alright, that's pretty much all configuration needed to use the jdbc event store implementation. We can now modify our example code from the last part of this tutorial, changing out the in-memory event store to the jdbc flavour. An example of how to run this in a test harness would look like this:
 
 ```java
 @RunWith(SpringJUnit4ClassRunner.class)
@@ -95,3 +97,6 @@ public class TimeReportRepositoryTest {
     }
 }
 ```
+
+## Hack away!
+So now we're good to go and ready to start hacking away on an application that performs something useful. As you might have been suspecting we were actually building the sample application that were available for download in the home page of this wiki. It uses everything we've talked about so far along with a simple Vaadin UI for entering hours. The code is available for download, just head back to the [home page of the wiki](https://github.com/indifferen7/casual-eventsourcing/wiki) and follow the instructions!
