@@ -1,6 +1,21 @@
 In the first part of this tutorial we basically created everything we need in an event sourcing setup - at least if we just want to play around with the concept. Using the InMemoryEventStore for any purpose other than just trying casual-eventsourcing out is not recommended at all. As we are dead serious in our time reporting application we naturally have to do something about this, so we turn to the eventsourcing-store-jdbc module. This module is a jdbc implementation of the event store that can be used together with Spring for super easy configuration and setup, detailed in the following section.
 
 ## Configuration and setup
+First we need yet some more dependencies declared in the pom, like this: 
+
+```xml
+...
+	<dependency>
+		<groupId>se.cs</groupId>
+		<artifactId>eventsourcing-store-jdbc</artifactId>
+		<version>0.1</version>
+	</dependency>
+	<dependency>
+		<groupId>com.h2database</groupId>
+		<artifactId>h2</artifactId>
+	</dependency>
+...
+```
 If you followed the advice in the first part of this tutorial you already have some spring support in your project. This makes configuration and setup much simpler as eventsourcing-store-jdbc is rigged to be used with spring. In the resources folder of that module there is an example context file that can be used as template for your configuration. For the purposes of this example project we can copy and add the file to the resources folder (src/main/resources/jdbcStoreContext.xml). The file contents are as follows:
 
 ```xml
