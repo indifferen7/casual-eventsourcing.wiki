@@ -8,7 +8,7 @@ First we need yet some more dependencies declared in the pom, like this:
 	<dependency>
 		<groupId>se.cs</groupId>
 		<artifactId>eventsourcing-store-jdbc</artifactId>
-		<version>0.1</version>
+		<version>0.1.0</version>
 	</dependency>
 	<dependency>
 		<groupId>com.h2database</groupId>
