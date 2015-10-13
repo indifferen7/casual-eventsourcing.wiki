@@ -193,3 +193,5 @@ Optional<TimeReport> result = rep.find(anEventStreamId);
 ```
 
 Under the hood, the find method fetches the event stream from the backing event store and applies them one by one via the replay method in the Aggregate base class.
+
+That's all for part one. Head over to [part two](https://github.com/indifferen7/casual-eventsourcing/wiki/Example-pt.-2:-jdbc-event-store) for some ramblings about jdbc!
