@@ -11,7 +11,7 @@ Once that's done, add a dependency on casual-aggregate, the module that let's yo
 <dependency>
       <groupId>se.cs</groupId>
       <artifactId>eventsourcing-aggregate</artifactId>
-      <version>0.1</version>
+      <version>0.1.0</version>
 </dependency>
 ```
 Alright, that's all the configuration needed to start modeling!
