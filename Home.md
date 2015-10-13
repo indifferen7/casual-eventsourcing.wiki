@@ -3,7 +3,7 @@
 * Maven 3
 
 ## Installing
-From the root directory, run the following Maven command:
+Download [release v0.1.0](https://github.com/indifferen7/casual-eventsourcing/releases/tag/v0.1.0) to your computer. Then from the root directory, run the following Maven command:
 
 	mvn clean install
 
