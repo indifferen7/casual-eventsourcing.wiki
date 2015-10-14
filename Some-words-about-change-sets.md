@@ -21,5 +21,5 @@ The withUserReference is a system known metadata for adding a user reference. Th
 ```java
 rep.save(aggregate,
         Metadata.withUserReference("dude123"),
-        Metadata.withMetadata("key", "value"));
+        new Metadata("key", "value"));
 ```
